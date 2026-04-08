@@ -1,0 +1,60 @@
+Apache Access Log: $COMMON_TOP/log/appl/admin/log
+Apache Error Log: $COMMON_TOP/log/appl/admin/log
+OACORE Log: $INST_TOP/logs/appl/admin/<SID>/oacore
+Forms Log: $INST_TOP/logs/<SID>/forms
+
+
+httpd.conf: Located in $IAS_ORACLE_HOME/Apache/Apache/conf
+httpd_ssl.conf: Located in $IAS_ORACLE_HOME/Apache/Apache/conf
+formsweb.cfg: Located in $INST_TOP/forms/<SID>/server
+
+
+When a user requests to open the URL for Oracle E-Business Suite (EBS), there is a series of steps involved in the request flow. Here is a high-level overview of the typical request flow for opening the EBS URL:
+
+User initiates a request: The user enters the EBS URL in their web browser and hits Enter or clicks on a link.
+
+DNS resolution: The browser sends a Domain Name System (DNS) request to resolve the hostname in the URL to an IP address. The DNS server responds with the IP address of the EBS application tier server.
+
+Network communication: The browser establishes a network connection with the EBS application tier server using the IP address obtained from the DNS resolution.
+
+Web server processing: The EBS application tier server typically runs an Apache HTTP Server. The web server receives the request from the browser and processes it.
+
+Load balancer (if applicable): If your EBS environment is load-balanced, the request may pass through a load balancer before reaching the application tier server. The load balancer distributes the incoming requests across multiple application tier servers for load balancing and high availability.
+
+Apache HTTP Server processing: The Apache HTTP Server handles the request and determines the appropriate action based on the requested URL. It may serve static content directly or route the request to other components, such as the Oracle Forms Server, Oracle WebLogic Server, or Oracle HTTP Server.
+
+Oracle Forms Server (if applicable): If the requested URL corresponds to an Oracle Forms-based page, the Apache HTTP Server forwards the request to the Oracle Forms Server. The Forms Server processes the request and generates the necessary HTML and JavaScript code for the Forms-based page.
+
+Oracle WebLogic Server (if applicable): In some cases, the Apache HTTP Server may forward the request to an Oracle WebLogic Server, which hosts components like Oracle Application Development Framework (ADF) or Oracle Business Intelligence (BI) Publisher. The WebLogic Server processes the request and generates the appropriate response.
+
+Response generation: The appropriate server component generates the response (HTML, XML, or other content) based on the request. This response may include data retrieved from the Oracle EBS database or other integrated systems.
+
+Response sent to the browser: The server sends the generated response back to the browser over the established network connection.
+
+Browser rendering: The browser receives the response and renders it, displaying the EBS login page or the requested content to the user.
+
+It's important to note that the exact request flow can vary based on the specific EBS configuration, including load balancers, server components, and customizations made to the environment. Additionally, SSL/TLS encryption may be employed to secure the communication between the browser and the EBS server.
+
+
+
+===============
+
+Patch 8796558
+Patch 9239090 - EBS 12.1.3 Release Update Pack
+Patch 23569686 - R12.AD.B.delta.8.
+Patch 27135427 - R12.TXK.B.delta.4.
+Patch 30033914 - 19c interoperability patch for Release 12.1.3.
+Patch 27102203 - Prerequisite patch for Patch 28613638.
+Patch 28613638
+Patch 28685719
+Patch 29178111
+Patch 29583055
+Patch 29905536
+Patch 30370150
+Patch 30601878
+Patch 30844256
+Patch 31209544
+Patch 31527189
+Patch 32141931
+Patch 31867474
+Patch 33798766
